@@ -34,3 +34,28 @@ test('already a number', t => {
 	t.is(typeof argv.x, 'number');
 	t.end();
 });
+
+test('negative number as value', t => {
+	const argv = fn([
+		'--n', '-5',
+		'-m', '-0.5',
+		'--o=-5',
+		'-5'
+	]);
+	t.same(argv, {
+		n: -5,
+		m: -0.5,
+		o: -5,
+		'5': true,
+		_: []
+	});
+	t.is(typeof argv.n, 'number');
+	t.is(typeof argv.m, 'number');
+	t.end();
+});
+
+test('negative number after boolean flag', t => {
+	const argv = fn(['--flag', '-5'], { boolean: ['flag'] });
+	t.same(argv, { flag: true, _: [-5] });
+	t.end();
+});
