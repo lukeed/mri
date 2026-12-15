@@ -328,3 +328,10 @@ test('flag boolean with default string & alias', t => {
 	t.is(typeof baz.two, 'boolean');
 	t.end();
 });
+
+test('empty equals value', t => {
+	t.deepEqual(fn(['--name=', 'value']), { name: '', _: ['value'] });
+	t.deepEqual(fn(['--name=']), { name: '', _: [] });
+	t.deepEqual(fn(['--name=', '--other', 'x']), { name: '', other: 'x', _: [] });
+	t.end();
+});
