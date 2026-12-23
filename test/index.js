@@ -328,3 +328,34 @@ test('flag boolean with default string & alias', t => {
 	t.is(typeof baz.two, 'boolean');
 	t.end();
 });
+
+test('does not mutate options', t => {
+	const opts = {
+		alias: { f: 'foo', z: ['zm', 'zoom'] },
+		boolean: ['foo'],
+		string: ['bar'],
+		default: { baz: 1 }
+	};
+	const snapshot = JSON.stringify(opts);
+
+	for (let i=0; i < 3; i++) {
+		t.same(
+			fn(['-f', '-z', '55', '--bar', 'x'], opts),
+			{ _: [], f: true, z: 55, bar: 'x', baz: 1, foo: true, zm: 55, zoom: 55 },
+			`reuse #${i + 1} parses the same`
+		);
+	}
+
+	t.is(JSON.stringify(opts), snapshot, 'options are unchanged after reuse');
+	t.end();
+});
+
+test('accepts frozen options', t => {
+	const opts = Object.freeze({
+		alias: Object.freeze({ f: Object.freeze(['foo']) }),
+		boolean: Object.freeze(['foo'])
+	});
+
+	t.same(fn(['-f'], opts), { _: [], f: true, foo: true });
+	t.end();
+});
