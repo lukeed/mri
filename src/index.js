@@ -1,5 +1,5 @@
 function toArr(any) {
-	return any == null ? [] : Array.isArray(any) ? any : [any];
+	return any == null ? [] : Array.isArray(any) ? any.slice() : [any];
 }
 
 function toVal(out, key, val, opts) {
@@ -23,7 +23,10 @@ export default function (args, opts) {
 	const strict = opts.unknown !== void 0;
 	const defaults = opts.default !== void 0;
 
-	opts.alias = opts.alias || {};
+	// Work on copies so that the caller's options are never mutated,
+	// allowing an options object to be reused (or frozen).
+	opts = Object.assign({}, opts);
+	opts.alias = Object.assign({}, opts.alias);
 	opts.string = toArr(opts.string);
 	opts.boolean = toArr(opts.boolean);
 
