@@ -328,3 +328,9 @@ test('flag boolean with default string & alias', t => {
 	t.is(typeof baz.two, 'boolean');
 	t.end();
 });
+
+test('lone dash is a positional', t => {
+	t.deepEqual(fn(['-']), { _: ['-'] });
+	t.deepEqual(fn(['--foo', 'bar', '-']), { foo: 'bar', _: ['-'] });
+	t.end();
+});
