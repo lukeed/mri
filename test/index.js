@@ -334,5 +334,3 @@ test('lone dash is a positional', t => {
 	t.deepEqual(fn(['--foo', 'bar', '-']), { foo: 'bar', _: ['-'] });
 	t.end();
 });
-
-
