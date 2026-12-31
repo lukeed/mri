@@ -73,7 +73,7 @@ export default function (args, opts) {
 			if (arg.charCodeAt(j) !== 45) break; // "-"
 		}
 
-		if (j === 0) {
+		if (j === 0 || arg === '-') {
 			out._.push(arg);
 		} else if (arg.substring(j, j + 3) === 'no-') {
 			name = arg.substring(j + 3);
